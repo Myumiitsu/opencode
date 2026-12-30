@@ -56,8 +56,13 @@ they say so. Calls whose ACP kind cannot be checked (`other`, `switch_mode`) are
 auto-approve, or one that does not ask for some tools, runs them without OpenCode's rules. Check your agent's
 own permission settings.
 
+**File edits are a common case.** Antigravity (`agy` 1.6.5) edits files in the working folder without asking, so
+OpenCode's `edit` rules are never consulted: an `ask` or `deny` rule does not stop those edits. Do not rely on
+this plugin to protect files; use version control or a disposable copy.
+
 OpenCode's MCP tools are recognised in a permission request by a title naming both the `opencode` server and
-the tool. An agent that titles them differently has those requests refused.
+the tool, or by Antigravity's `call_mcp_tool` input. An agent that reports them another way has those requests
+checked or refused like its own tools.
 
 ## Terms of service
 
@@ -66,7 +71,11 @@ not change what your account is allowed to do.
 
 ## Status
 
-Tested on macOS against a scripted ACP agent. Not yet tested with a real agent, on Linux or on Windows.
+Tested on macOS against a scripted ACP agent and against Antigravity 1.6.5 (`gemini-4-neon-low`): chat, a file
+edit, approving and denying a shell command, an OpenCode tool, and resuming after a restart. No other real agent
+has been tried, and nothing on Linux or Windows.
+
+To try it with Antigravity, set `command` to `agy` and `args` to `["acp", "--include-default-customizations=false"]`.
 
 ```bash
 bun test

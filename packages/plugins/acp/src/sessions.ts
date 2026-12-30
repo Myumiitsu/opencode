@@ -244,7 +244,7 @@ export class AcpSessionManager {
     const toolsChanged = worker.initializedWithPrompt && toolSig !== worker.lastToolCatalogSignature
     const changes = toolsChanged ? formatToolCatalogChanges(worker.lastToolHashes, request.tools) : ""
     const notice = changes
-      ? `The tools of the \`opencode\` MCP server changed. Call new ones with \`call_mcp_tool\`.\n${changes}`
+      ? `The tools of the \`opencode\` MCP server changed.\n${changes}`
       : ""
     const unseen = worker.unseen
     worker.unseen = undefined

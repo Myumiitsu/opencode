@@ -147,6 +147,17 @@ describe("permissions", () => {
     expect(isBridgeTool({ title: "mcp__opencode__skills_delete" }, tools)).toBe(false)
     expect(isBridgeTool({ title: "skill" }, tools)).toBe(false)
   })
+
+  test("recognises Antigravity's MCP calls by the server and tool in their input", () => {
+    const call = (rawInput: object) => ({ name: "call_mcp_tool", kind: "execute", title: "MCP Tool skill", rawInput })
+    const tools = [tool("skill")]
+    expect(isBridgeTool(call({ ServerName: "opencode", ToolName: "skill" }), tools)).toBe(true)
+    expect(isBridgeTool(call({ ServerName: "other", ToolName: "skill" }), tools)).toBe(false)
+    expect(isBridgeTool(call({ ServerName: "opencode", ToolName: "shell" }), tools)).toBe(false)
+    expect(isBridgeTool({ ...call({ ServerName: "opencode", ToolName: "skill" }), name: "run_command" }, tools)).toBe(
+      false,
+    )
+  })
 })
 
 test("keeps a replayed history within the byte limit and the newest message whole", () => {

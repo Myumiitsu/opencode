@@ -18,6 +18,8 @@ export interface NativeToolUpdate {
 /** The fields of an ACP tool call, merged over its updates. */
 export interface AcpToolCall {
   readonly toolCallId?: string
+  /** Not part of ACP, but some agents send their own name for the tool. */
+  readonly name?: string
   readonly title?: string
   readonly kind?: string
   readonly status?: string
@@ -80,8 +82,13 @@ export function offeredTools(
 /**
  * Whether a call goes to OpenCode's own MCP server, where OpenCode checks and runs the tool itself.
  * ACP has no field for the server, so the title has to name both the server and an offered tool.
+ * Antigravity (`agy`) instead reports a `call_mcp_tool` call that names them in its input.
  */
 export function isBridgeTool(call: AcpToolCall, tools: readonly LanguageModelV3FunctionTool[]): boolean {
+  if (call.name === "call_mcp_tool") {
+    const input = record(call.rawInput)
+    return input.ServerName === MCP_SERVER_NAME && tools.some((tool) => toBridgeToolName(tool.name) === input.ToolName)
+  }
   if (call.kind !== undefined && call.kind !== "other") return false
   const title = call.title ?? ""
   return tools.some((tool) => {
