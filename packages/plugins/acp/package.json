@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@opencode/plugin-acp",
+  "version": "2.7.0",
+  "description": "Use a local Agent Client Protocol (ACP) agent as a model in OpenCode",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anomalyco/opencode.git",
+    "directory": "packages/plugins/acp"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./index.ts",
+    "./server": "./index.ts"
+  },
+  "files": [
+    "index.ts",
+    "src"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "bun check --no-script",
+    "typecheck:tsc": "tsc --noEmit"
+  },
+  "dependencies": {
+    "cross-spawn": "7.1.2"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": "^2.0.27 || ^0.0.0-dev"
+  },
+  "devDependencies": {
+    "@ai-sdk/provider": "3.0.8",
+    "@tsconfig/bun": "1.0.9",
+    "@types/bun": "1.4.3",
+    "@types/cross-spawn": "6.0.6",
+    "@typescript/native": "npm:typescript@7.1.0-beta"
+  }
+}
